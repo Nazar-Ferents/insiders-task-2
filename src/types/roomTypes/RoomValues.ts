@@ -1,4 +1,4 @@
-import {roomSchema} from "@/lib/roomSchema/roomSchema";
+import {roomSchema} from "@/lib/Schemas/roomSchema/roomSchema";
 import {z} from "zod";
 
 

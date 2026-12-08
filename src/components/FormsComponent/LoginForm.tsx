@@ -1,8 +1,8 @@
 'use client'
 import {useRouter} from "next/navigation";
 import {useForm} from "react-hook-form";
-import {LoginValues} from "@/types/LoginValues";
-import {loginSchema} from "@/lib/formSchema/formSchema";
+import {LoginValues} from "@/types/formTypes/LoginValues";
+import {loginSchema} from "@/lib/Schemas/formSchema/formSchema";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {signInWithEmailAndPassword} from "@firebase/auth";
 import {auth} from "@/lib/firebase/firebase";

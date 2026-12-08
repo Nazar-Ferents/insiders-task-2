@@ -1,4 +1,4 @@
-import {loginSchema} from "@/lib/formSchema/formSchema";
+import {loginSchema} from "@/lib/Schemas/formSchema/formSchema";
 import {z} from "zod";
 
 

@@ -1,12 +1,12 @@
 'use client'
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {roomSchema} from "@/lib/roomSchema/roomSchema";
-import {RoomValues} from "@/types/RoomValues";
+import {roomSchema} from "@/lib/Schemas/roomSchema/roomSchema";
+import {RoomValues} from "@/types/roomTypes/RoomValues";
 import {createRoom, updateRoom} from "@/lib/rooms/rooms";
 import {useAuthStore} from "@/store/useAuthStore";
 import {FC} from "react";
-import {RoomType} from "@/types/RoomType";
+import {RoomType} from "@/types/roomTypes/RoomType";
 
 type PropsType = {
     room?:RoomType;

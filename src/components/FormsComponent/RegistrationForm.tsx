@@ -1,9 +1,9 @@
 "use client"
 
 import {useForm} from "react-hook-form";
-import {RegistrationValues} from "@/types/RegistrationValues";
+import {RegistrationValues} from "@/types/formTypes/RegistrationValues";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {registerSchema} from "@/lib/formSchema/formSchema";
+import {registerSchema} from "@/lib/Schemas/formSchema/formSchema";
 import {useRouter} from "next/navigation";
 import {createUserWithEmailAndPassword, updateProfile} from "@firebase/auth";
 import {auth} from "@/lib/firebase/firebase";
@@ -23,7 +23,7 @@ const RegistrationForm = () => {
             await updateProfile(user,{displayName:name});
             router.push("/");
         }catch{
-            
+
             setError('root',{message:"Registration failed. Try another email."});
         }
     }

@@ -1,7 +1,7 @@
 import {addDoc, collection, deleteDoc, doc, onSnapshot, query, updateDoc, where} from "@firebase/firestore";
 import {db} from "@/lib/firebase/firebase";
-import {RoomType} from "@/types/RoomType";
-import {RoomValues} from "@/types/RoomValues";
+import {RoomType} from "@/types/roomTypes/RoomType";
+import {RoomValues} from "@/types/roomTypes/RoomValues";
 
 const roomsCollection = collection(db,"rooms");
 
@@ -23,3 +23,8 @@ export const createRoom = (values: RoomValues, email: string) =>
 export const updateRoom = (id: string, values: RoomValues) => updateDoc(doc(db, "rooms", id), values);
 
 export const deleteRoom = (id: string) => deleteDoc(doc(db, "rooms", id));
+
+export const subscribeToRoom = (id: string, onChange: (room: RoomType | null) => void) =>
+    onSnapshot(doc(db, "rooms", id), (snapshot) => {
+        onChange(snapshot.exists() ? ({...snapshot.data(), id: snapshot.id} as RoomType) : null);
+    });

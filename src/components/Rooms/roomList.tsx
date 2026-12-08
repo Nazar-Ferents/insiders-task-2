@@ -3,8 +3,9 @@
 import {useEffect, useState} from "react";
 import {deleteRoom, subscribeToRooms} from "@/lib/rooms/rooms";
 import {useAuthStore} from "@/store/useAuthStore";
-import {RoomType} from "@/types/RoomType";
+import {RoomType} from "@/types/roomTypes/RoomType";
 import RoomForm from "@/components/FormsComponent/RoomForm";
+import Link from "next/link";
 
 const RoomList = () => {
     const email = useAuthStore((state) => state.user?.email);
@@ -32,7 +33,7 @@ const RoomList = () => {
                         <RoomForm room={room} onDone={() => setEditingId(null)}/>
                     ) : (
                         <>
-                            <h2>{room.name}</h2>
+                            <h2><Link href={`/rooms/${room.id}`}>{room.name}</Link></h2>
                             <p>{room.description}</p>
                             {room.adminEmails.includes(email ?? "") && (
                                 <>
