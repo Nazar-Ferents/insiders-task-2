@@ -20,7 +20,7 @@ const RoomList = () => {
     }, [email]);
 
     const handleDelete = async (id: string) => {
-        if (window.confirm("Delete this room?")) return;
+        if (!window.confirm("Delete this room?")) return;
             await deleteRoomBookings(id);
             await deleteRoom(id);
     };
