@@ -18,8 +18,8 @@ const BookingList:FC<PropsType> = ({roomID,isAdmin}) => {
         return subscribeToBookings(roomID,setBookings)
     }, [roomID]);
 
-    if(!bookings) return <p>Loading...</p>
-    if(bookings.length === 0) return <p>No bookings yet</p>
+    if(!bookings) return <p className="text-gray-500">Loading...</p>
+    if(bookings.length === 0) return <p className="text-gray-500">No bookings yet</p>
 
     const sortedBookings = [...bookings].sort((a,b)=>
     `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`));
@@ -28,28 +28,41 @@ const BookingList:FC<PropsType> = ({roomID,isAdmin}) => {
         if (window.confirm("Cancel this booking")) await deleteBooking(id)
     }
     return (
-        <ul>
+        <ul className={`flex flex-col gap-3`}>
             {sortedBookings.map((booking) => {
                 const isJoined = booking.participantEmails.includes(email);
 
                 return(
-                    <li key={booking.id}>
+                    <li key={booking.id}
+                        className={`flex flex-col gap-2 rounded-lg border bg-white p-4`}>
                         {editingId === booking.id ? (
                             <BookingForm roomId={roomID} booking={booking} onDone={()=>setEditingId(null)}/>
                         ) : (
                             <>
-                                <p>{booking.date}, {booking.startTime}-{booking.endTime}</p>
-                                <p>{booking.description}</p>
-                                <p>Participants: {booking.participantEmails.join(', ') || 'none'}</p>
-                                <button onClick={() => isJoined ? leaveBooking(booking.id, email)
+                                <p
+                                    className="font-semibold">
+                                    {booking.date}, {booking.startTime}-{booking.endTime}</p>
+                                <p
+                                    className="text-gray-700">
+                                    {booking.description}</p>
+                                <p
+                                    className="text-sm text-gray-500">
+                                    Participants: {booking.participantEmails.join(', ') || 'none'}</p>
+                                <button
+                                    className={`self-start rounded bg-green-600 px-4 py-2 text-white`}
+                                    onClick={() => isJoined ? leaveBooking(booking.id, email)
                                     : joinBooking(booking.id, email)}>
                                     {isJoined ? "Leave" : "Join"}
                                 </button>
                                 {isAdmin && (
-                                    <>
-                                        <button onClick={() => setEditingId(booking.id)}>Edit</button>
-                                        <button onClick={() => handleCancel(booking.id)}>Cancel booking</button>
-                                    </>
+                                    <div className={`flex gap-2`}>
+                                        <button
+                                            className={`rounded bg-blue-600 px-4 py-2 text-white`}
+                                            onClick={() => setEditingId(booking.id)}>Edit</button>
+                                        <button
+                                            className={`rounded bg-red-600 px-4 py-2 text-white`}
+                                            onClick={() => handleCancel(booking.id)}>Cancel booking</button>
+                                    </div>
                                 )}
                             </>
                         )}

@@ -19,20 +19,29 @@ const RoomDetails = () => {
     useEffect(() => {
         return subscribeToRoom(id,setRoom)
     },[id]);
-    if (room === undefined) return <p>Loading...</p>;
-    if (!room || !room.memberEmails.includes(email)) return <p>Room not found</p>;
+    if (room === undefined) return <p className="text-gray-500">Loading...</p>;
+    if (!room || !room.memberEmails.includes(email)) return <p className="text-gray-500">Room not found</p>;
 
     const isAdmin = room.adminEmails.includes(email);
     return (
         <div>
 
-            <Link href='/'>Back to rooms</Link>
-            <h1>{room.name}</h1>
-            <p>{room.description}</p>
-            {isAdmin && <BookingForm roomId={room.id} />}
+            <Link href='/' className="text-sm text-blue-600">Back to rooms</Link>
+            <h1 className={`text-2xl font-bold`}>{room.name}</h1>
+            <p className="text-gray-600">{room.description}</p>
+
+            {isAdmin && (
+                <div>
+                    <h2 className="text-lg font-semibold">New booking</h2>
+                    <BookingForm roomId={room.id} />
+                </div>
+                )}
+            <h2 className="text-lg font-semibold">Bookings</h2>
             <BookingList roomID={room.id} isAdmin={isAdmin} />
+
+            <h2 className="text-lg font-semibold">Members</h2>
             {isAdmin && <MemberForms roomId={id}/>}
-            <p>Members: {room.memberEmails.map((member) => `${member} 
+            <p className="text-sm text-gray-500">Members: {room.memberEmails.map((member) => `${member} 
             (${room.adminEmails.includes(member) ? 'admin' : 'user'})`).join(', ')}</p>
 
         </div>

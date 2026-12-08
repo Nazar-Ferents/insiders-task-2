@@ -38,17 +38,24 @@ const BookingForm:FC<PropsType> = ({roomId,booking,onDone}) => {
         }
     }
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <input type="date" {...register("date")}/>
-            {errors.date && <p>{errors.date.message}</p>}
-            <input type="time" {...register("startTime")}/>
-            {errors.startTime && <p>{errors.startTime.message}</p>}
-            <input type="time" {...register("endTime")}/>
-            {errors.endTime && <p>{errors.endTime.message}</p>}
-            <input type="text" placeholder="Description" {...register("description")}/>
-            {errors.description && <p>{errors.description.message}</p>}
-            {errors.root && <p>{errors.root.message}</p>}
-            <button type="submit" disabled={isSubmitting}>{booking ? "Save" : "Book"}</button>
+        <form onSubmit={handleSubmit(onSubmit)}
+              className={`flex flex-col gap-3 rounded-lg border bg-white p-4`}>
+            <input type="date" {...register("date")}
+                   className={`rounded border px-3 py-2`}/>
+            {errors.date && <p className={`text-sm text-red-600`}>{errors.date.message}</p>}
+            <input type="time" {...register("startTime")}
+                   className={`rounded border px-3 py-2`}/>
+            {errors.startTime && <p className={`text-sm text-red-600`} >{errors.startTime.message}</p>}
+            <input type="time" {...register("endTime")}
+                   className={`rounded border px-3 py-2`}/>
+            {errors.endTime && <p className={`text-sm text-red-600`}>{errors.endTime.message}</p>}
+            <input type="text" placeholder="Description" {...register("description")}
+                   className={`rounded border px-3 py-2`}/>
+            {errors.description && <p className={`text-sm text-red-600`}>{errors.description.message}</p>}
+            {errors.root && <p className={`text-sm text-red-600`}>{errors.root.message}</p>}
+            <button type="submit" disabled={isSubmitting}
+            className={`rounded bg-blue-600 px-4 py-2 text-white`}>
+                {booking ? "Save" : "Book"}</button>
             
         </form>
     );

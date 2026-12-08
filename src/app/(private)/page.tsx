@@ -1,12 +1,12 @@
 import RoomForm from "@/components/FormsComponent/RoomForm";
-import RoomList from "@/components/Rooms/roomList";
+import RoomList from "@/components/Rooms/RoomList";
 
 export default function Home() {
   return (
-    <div >
+    <>
       <RoomForm/>
       <RoomList/>
 
-    </div>
+    </>
   );
 }

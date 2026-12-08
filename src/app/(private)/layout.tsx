@@ -19,11 +19,13 @@ const PrivateLayout :FC<PropsType> = ({children}) => {
     if(isLoading || !user) return <p>Loading...</p>;
     return (
         <div>
-            <header>
+            <header className={`flex items-center justify-between border-b bg-white px-6 py-3`}>
                 <span>{user.displayName}</span>
-                <button onClick={()=>signOut(auth)}>Sign Out</button>
+                <button
+                    className={"rounded border px-4 py-2"}
+                    onClick={()=>signOut(auth)}>Sign Out</button>
             </header>
-            <main>{children}</main>
+            <main className={`mx-auto flex w-full max-w-2xl flex-col gap-4 p-6`}>{children}</main>
 
         </div>
     );

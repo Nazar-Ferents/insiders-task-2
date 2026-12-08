@@ -32,14 +32,17 @@ const MemberForms:FC<PropsType> = ({roomId}) => {
 
     return (
         <div>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <input type="email" placeholder={'User email'} {...register('email')}/>
-                {errors.email && <p>{errors.email.message}</p>}
+            <form onSubmit={handleSubmit(onSubmit)}
+                  className={`flex flex-col gap-3 rounded-lg border bg-white p-4`}>
+                <input type="email" placeholder={'User email'} {...register('email')}
+                       className={`rounded border px-3 py-2`}/>
+                {errors.email && <p className={`text-sm text-red-600`}>{errors.email.message}</p>}
                 <select {...register('role')}>
                     <option value="user">User</option>
                     <option value="admin">Admin</option>
                 </select>
-                <button type='submit' disabled={isSubmitting}>Add member</button>
+                <button type='submit' disabled={isSubmitting}
+                className={`rounded bg-blue-600 px-4 py-2 text-white`}>Add member</button>
             </form>
 
         </div>

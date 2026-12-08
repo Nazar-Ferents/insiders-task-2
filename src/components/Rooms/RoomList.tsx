@@ -25,26 +25,31 @@ const RoomList = () => {
             await deleteRoom(id);
     };
 
-    if (!rooms) return <p>Loading...</p>;
-    if (rooms.length === 0) return <p>No rooms yet</p>;
+    if (!rooms) return <p className="text-gray-500">Loading...</p>;
+    if (rooms.length === 0) return <p className="text-gray-500">No rooms yet</p>;
 
 
 
     return (
-        <ul>
+        <ul className={`flex flex-col gap-3`}>
             {rooms.map((room) => (
-                <li key={room.id}>
+                <li key={room.id}
+                className={`flex flex-col gap-2 rounded-lg border bg-white p-4`}>
                     {editingId === room.id ? (
                         <RoomForm room={room} onDone={() => setEditingId(null)}/>
                     ) : (
                         <>
-                            <h2><Link href={`/rooms/${room.id}`}>{room.name}</Link></h2>
-                            <p>{room.description}</p>
+                            <h2 className={`text-lg font-semibold`}><Link href={`/rooms/${room.id}`}>{room.name}</Link></h2>
+                            <p className="text-gray-600">{room.description}</p>
                             {room.adminEmails.includes(email ?? "") && (
-                                <>
-                                    <button onClick={() => setEditingId(room.id)}>Edit</button>
-                                    <button onClick={() => handleDelete(room.id)}>Delete</button>
-                                </>
+                                <div className={`flex gap-2`}>
+                                    <button
+                                    className={`rounded bg-blue-600 px-4 py-2 text-white`}
+                                        onClick={() => setEditingId(room.id)}>Edit</button>
+                                    <button
+                                    className={`rounded bg-red-600 px-4 py-2 text-white`}
+                                        onClick={() => handleDelete(room.id)}>Delete</button>
+                                </div>
                             )}
                         </>
                     )}

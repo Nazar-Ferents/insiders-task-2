@@ -29,24 +29,29 @@ const RegistrationForm = () => {
     }
     return (
         <div>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)}
+                  className={`flex flex-col gap-3 rounded-lg border bg-white p-4`}>
                 <div>
 
-                <input type="text" {...register("name")} placeholder="Enter your name" />
-                    {errors.name && <p>{errors.name.message}</p>}
+                <input type="text" {...register("name")} placeholder="Enter your name"
+                       className={`rounded border px-3 py-2`}/>
+                    {errors.name && <p className={`text-sm text-red-600`}>{errors.name.message}</p>}
                 </div>
                 <div>
-                <input type="email" {...register("email")} placeholder="Enter your email"/>
-                    {errors.email && <p>{errors.email.message}</p>}
+                <input type="email" {...register("email")} placeholder="Enter your email"
+                       className={`rounded border px-3 py-2`}/>
+                    {errors.email && <p className={`text-sm text-red-600`}>{errors.email.message}</p>}
 
                 </div>
                 <div>
-                <input type="password" {...register("password")} placeholder="Enter your password"/>
-                    {errors.password && <p>{errors.password.message}</p>}
+                <input type="password" {...register("password")} placeholder="Enter your password"
+                       className={`rounded border px-3 py-2`}/>
+                    {errors.password && <p className={`text-sm text-red-600`}>{errors.password.message}</p>}
 
                 </div>
                 {errors.root && <p>{errors.root.message}</p>}
-                <button type='submit' disabled={isSubmitting}>Sign up</button>
+                <button type='submit' disabled={isSubmitting}
+                        className={`rounded bg-blue-600 px-4 py-2 text-white`}>Sign up</button>
             </form>
         </div>
     );

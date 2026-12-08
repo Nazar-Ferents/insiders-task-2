@@ -37,18 +37,24 @@ const RoomForm:FC<PropsType> = ({room,onDone}) => {
     }
     return (
         <div>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)}
+                  className={`flex flex-col gap-3 rounded-lg border bg-white p-4`}>
                 <div>
-                <input type="text" placeholder={'Enter room name'} {...register('name')}/>
-                    {errors.name && <p>{errors.name.message}</p>}
+                <input type="text" placeholder={'Enter room name'} {...register('name')}
+                className={`rounded border px-3 py-2`}/>
+                    {errors.name && <p className={`text-sm text-red-600`}>{errors.name.message}</p>}
 
                 </div>
                 <div>
-                    <input type="text" placeholder={'Write a description'} {...register('description')}/>
-                    {errors.description && <p>{errors.description.message}</p>}
+                    <input type="text" placeholder={'Write a description'} {...register('description')}
+                           className={`rounded border px-3 py-2`}/>
+                    {errors.description && <p className={`text-sm text-red-600`}>{errors.description.message}</p>}
                 </div>
                 <div>
-                    <button type={"submit"} disabled={isSubmitting}>{room ? 'Save' : 'Create Room'}</button>
+                    <button
+                        type={"submit"} disabled={isSubmitting}
+                        className={`rounded bg-blue-600 px-4 py-2 text-white`}>
+                        {room ? 'Save' : 'Create Room'}</button>
                 </div>
             </form>
 
