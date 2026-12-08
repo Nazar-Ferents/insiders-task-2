@@ -26,9 +26,13 @@ export const updateRoom = (id: string, values: RoomValues) => updateDoc(doc(db, 
 export const deleteRoom = (id: string) => deleteDoc(doc(db, "rooms", id));
 
 export const subscribeToRoom = (id: string, onChange: (room: RoomType | null) => void) =>
-    onSnapshot(doc(db, "rooms", id), (snapshot) => {
+    onSnapshot(doc(db, "rooms", id),
+        (snapshot) => {
         onChange(snapshot.exists() ? ({...snapshot.data(), id: snapshot.id} as RoomType) : null);
-    });
+    },
+        ()=>onChange(null)
+
+    );
 
 export const addMember = (roomId: string, {email, role}: MemberValues) =>
     updateDoc(doc(db, "rooms", roomId), {
