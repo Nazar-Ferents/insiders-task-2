@@ -7,6 +7,7 @@ import {subscribeToRoom} from "@/lib/rooms/rooms";
 import Link from "next/link";
 import BookingForm from "@/components/FormsComponent/BookingForm";
 import BookingList from "@/components/Bookings/BookingList";
+import MemberForms from "@/components/FormsComponent/MemberForms";
 
 
 const RoomDetails = () => {
@@ -24,11 +25,15 @@ const RoomDetails = () => {
     const isAdmin = room.adminEmails.includes(email);
     return (
         <div>
+
             <Link href='/'>Back to rooms</Link>
             <h1>{room.name}</h1>
             <p>{room.description}</p>
             {isAdmin && <BookingForm roomId={room.id} />}
             <BookingList roomID={room.id} isAdmin={isAdmin} />
+            {isAdmin && <MemberForms roomId={id}/>}
+            <p>Members: {room.memberEmails.map((member) => `${member} 
+            (${room.adminEmails.includes(member) ? 'admin' : 'user'})`).join(', ')}</p>
 
         </div>
     );

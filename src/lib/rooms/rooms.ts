@@ -1,7 +1,8 @@
-import {addDoc, collection, deleteDoc, doc, onSnapshot, query, updateDoc, where} from "@firebase/firestore";
+import {addDoc, arrayRemove, arrayUnion, collection, deleteDoc, doc, onSnapshot, query, updateDoc, where} from "@firebase/firestore";
 import {db} from "@/lib/firebase/firebase";
 import {RoomType} from "@/types/roomTypes/RoomType";
 import {RoomValues} from "@/types/roomTypes/RoomValues";
+import {MemberValues} from "@/types/memberTypes/MemberValues";
 
 const roomsCollection = collection(db,"rooms");
 
@@ -27,4 +28,10 @@ export const deleteRoom = (id: string) => deleteDoc(doc(db, "rooms", id));
 export const subscribeToRoom = (id: string, onChange: (room: RoomType | null) => void) =>
     onSnapshot(doc(db, "rooms", id), (snapshot) => {
         onChange(snapshot.exists() ? ({...snapshot.data(), id: snapshot.id} as RoomType) : null);
+    });
+
+export const addMember = (roomId: string, {email, role}: MemberValues) =>
+    updateDoc(doc(db, "rooms", roomId), {
+        memberEmails: arrayUnion(email),
+        adminEmails: role === "admin" ? arrayUnion(email) : arrayRemove(email),
     });

@@ -45,3 +45,9 @@ export const joinBooking = (id: string, email: string) =>
 
 export const leaveBooking = (id: string, email: string) =>
     updateDoc(doc(db, "bookings", id), {participantEmails: arrayRemove(email)});
+
+export const deleteRoomBookings = async (roomId: string) => {
+    const snapshot = await getDocs(query(bookingsCollection, where("roomId", "==", roomId)));
+
+    await Promise.all(snapshot.docs.map((document) => deleteDoc(document.ref)));
+};

@@ -6,6 +6,7 @@ import {useAuthStore} from "@/store/useAuthStore";
 import {RoomType} from "@/types/roomTypes/RoomType";
 import RoomForm from "@/components/FormsComponent/RoomForm";
 import Link from "next/link";
+import {deleteRoomBookings} from "@/lib/bookings/bookings";
 
 const RoomList = () => {
     const email = useAuthStore((state) => state.user?.email);
@@ -19,11 +20,15 @@ const RoomList = () => {
     }, [email]);
 
     const handleDelete = async (id: string) => {
-        if (window.confirm("Delete this room?")) await deleteRoom(id);
+        if (window.confirm("Delete this room?")) return;
+            await deleteRoomBookings(id);
+            await deleteRoom(id);
     };
 
     if (!rooms) return <p>Loading...</p>;
     if (rooms.length === 0) return <p>No rooms yet</p>;
+
+
 
     return (
         <ul>
