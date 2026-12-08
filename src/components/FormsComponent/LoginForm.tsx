@@ -20,7 +20,7 @@ const LoginForm = () => {
             await signInWithEmailAndPassword(auth,email,password)
             router.push("/")
         }catch {
-            setError('root',{message:"Logination failed. Try another email or password"});
+            setError('root',{message:"Invalid email or password"});
         }
     }
     return (
