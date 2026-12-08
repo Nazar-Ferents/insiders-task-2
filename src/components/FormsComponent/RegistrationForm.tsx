@@ -49,7 +49,7 @@ const RegistrationForm = () => {
                     {errors.password && <p className={`text-sm text-red-600`}>{errors.password.message}</p>}
 
                 </div>
-                {errors.root && <p>{errors.root.message}</p>}
+                {errors.root && <p className="text-sm text-red-600">{errors.root.message}</p>}
                 <button type='submit' disabled={isSubmitting}
                         className={`rounded bg-blue-600 px-4 py-2 text-white`}>Sign up</button>
             </form>

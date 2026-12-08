@@ -5,7 +5,7 @@ export const metadata: Metadata = {
     title: 'Register Page'
 }
 type Props = { children: React.ReactNode }
-const Register_Layout = ({children}: Props) => {
+const RegisterLayout = ({children}: Props) => {
     return (
         <>
 
@@ -15,4 +15,4 @@ const Register_Layout = ({children}: Props) => {
     );
 };
 
-export default Register_Layout;
+export default RegisterLayout;

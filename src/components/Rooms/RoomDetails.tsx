@@ -24,7 +24,7 @@ const RoomDetails = () => {
 
     const isAdmin = room.adminEmails.includes(email);
     return (
-        <div>
+        <div className="flex flex-col gap-4">
 
             <Link href='/' className="text-sm text-blue-600">Back to rooms</Link>
             <h1 className={`text-2xl font-bold`}>{room.name}</h1>
@@ -41,7 +41,7 @@ const RoomDetails = () => {
 
             <h2 className="text-lg font-semibold">Members</h2>
             {isAdmin && <MemberForms roomId={id}/>}
-            <p className="text-sm text-gray-500">Members: {room.memberEmails.map((member) => `${member} 
+            <p className="text-sm text-gray-500">{room.memberEmails.map((member) => `${member} 
             (${room.adminEmails.includes(member) ? 'admin' : 'user'})`).join(', ')}</p>
 
         </div>
